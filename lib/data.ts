@@ -18,13 +18,32 @@ export type Social = (typeof socials)[number];
 
 export type Post = {
   title: string;
-  slug: string; // hosted on this site at /writing/[slug]
   date: string; // ISO
   year: string;
   featured?: boolean;
-};
+} & (
+  | { slug: string } // hosted on this site at /writing/[slug]
+  | { href: string } // published elsewhere
+);
+
+export function postUrl(post: Post): string {
+  return "href" in post ? post.href : `/writing/${post.slug}`;
+}
 
 export const posts: Post[] = [
+  {
+    title: "We raised $75M to make the world ready for agents",
+    href: "https://ora.ai/blog/we-raised-75m",
+    date: "2026-12-02",
+    year: "2026",
+    featured: true,
+  },
+  {
+    title: "Introducing AgentReady.org: the first open standard for AX",
+    href: "https://ora.ai/blog/agentready-launch",
+    date: "2026-10-19",
+    year: "2026",
+  },
   {
     title: "The Hidden Metric That Determines AI Product Success",
     slug: "the-hidden-metric-that-determines-ai-product-success",
@@ -100,7 +119,7 @@ export const projects: Project[] = [
     name: "Ora",
     href: "https://ora.ai",
     description:
-      "Enabling AI agents to use businesses autonomously. Backed by Sequoia and Index.",
+      "Making the world ready for AI agents. Backed by Sequoia, Index and Bessemer.",
     meta: "2026-now",
     active: true,
   },
@@ -188,8 +207,15 @@ export const timeline: TimelineEntry[] = [
   {
     period: "now",
     title: "Ora",
-    body: "Working on how agents can use businesses autonomously. Backed by Sequoia and Index.",
-    links: [{ label: "ora.ai", href: "https://ora.ai" }],
+    body: "Making the world ready for AI agents: running real agents on real sites, turning what we learn into open standards like AgentReady, and building the infrastructure businesses need to serve them. We came out of stealth in December 2026 with $75M from Sequoia, Index and Bessemer.",
+    links: [
+      { label: "ora.ai", href: "https://ora.ai" },
+      { label: "agentready.org", href: "https://agentready.org" },
+      {
+        label: "techcrunch",
+        href: "https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/",
+      },
+    ],
   },
 ];
 
@@ -288,6 +314,52 @@ export const podcasts: MediaItem[] = [
 ];
 
 export const press: MediaItem[] = [
+  {
+    title:
+      "Sequoia, Index, and Bessemer back Ora's $75M bet to make the web ready for AI agents",
+    href: "https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/",
+    source: "TechCrunch",
+    year: "2026",
+  },
+  {
+    title:
+      "Just months old, Israeli AI startup Ora raises $75 million in two funding rounds",
+    href: "https://www.calcalistech.com/ctechnews/article/rjwe796j7x",
+    source: "Calcalist Tech",
+    year: "2026",
+  },
+  {
+    title: "Ora raises $75m to redesign Internet for AI agents",
+    href: "https://en.globes.co.il/en/article-ora-raises-75m-to-redesign-internet-for-ai-agents-1001565987",
+    source: "Globes",
+    year: "2026",
+  },
+  {
+    title: "Partnering with Ora: The Agentic Web",
+    href: "https://sequoiacap.com/article/partnering-with-ora-the-agentic-web/",
+    source: "Sequoia",
+    year: "2026",
+  },
+  {
+    title:
+      "Building the Infrastructure for the Agentic Web: Our Investment in Ora",
+    href: "https://www.indexventures.com/perspectives/building-the-infrastructure-for-the-agentic-web-our-investment-in-ora/",
+    source: "Index Ventures",
+    year: "2026",
+  },
+  {
+    title: "Ora: building the Agent Experience layer of the internet",
+    href: "https://www.bvp.com/news/ora-building-the-agent-experience-layer-of-the-internet",
+    source: "Bessemer",
+    year: "2026",
+  },
+  {
+    title:
+      "Companies Spent 30 Years Blocking Bots. Assaf Elovic Says AI Agents Now Outnumber Humans Online and Remember Who Locked the Door",
+    href: "https://forbes.co.il/e/companies-spent-30-years-blocking-bots-assaf-elovic-says-ai-agents-now-outnumber-humans-online-and-remember-who-locked-the-door/",
+    source: "Forbes Israel",
+    year: "2026",
+  },
   {
     title:
       "Nebius to acquire one-year-old Israeli AI startup Tavily in deal worth up to $400 million",

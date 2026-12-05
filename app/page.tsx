@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionHeading } from "@/components/section-heading";
-import { posts, investments, site } from "@/lib/data";
+import { posts, postUrl, investments, site } from "@/lib/data";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -29,7 +29,8 @@ export default function Home() {
         <p>
           Most of my work comes down to one idea: making machines useful to
           people. Now I&apos;m building Ora, which is the reverse: making the
-          world usable by machines.
+          world usable by machines. We came out of stealth in December 2026
+          with $75M from Sequoia, Index and Bessemer.
         </p>
       </div>
       <Link
@@ -68,9 +69,13 @@ export default function Home() {
       <SectionHeading>writing</SectionHeading>
       <ul>
         {posts.filter((post) => post.featured).map((post) => (
-          <li key={post.slug} className="border-b border-line">
+          <li key={postUrl(post)} className="border-b border-line">
             <a
-              href={`/writing/${post.slug}`}
+              href={postUrl(post)}
+              {...("href" in post && {
+                target: "_blank",
+                rel: "noopener noreferrer",
+              })}
               className="group flex items-baseline gap-4 py-2.5"
             >
               <span className="w-[4ch] shrink-0 font-mono text-[15px] text-muted">

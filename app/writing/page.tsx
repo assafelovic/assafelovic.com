@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { posts } from "@/lib/data";
+import { posts, postUrl } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Writing",
@@ -34,9 +34,13 @@ export default function Writing() {
             {posts
               .filter((p) => p.year === year)
               .map((post) => (
-                <li key={post.slug} className="border-b border-line">
+                <li key={postUrl(post)} className="border-b border-line">
                   <a
-                    href={`/writing/${post.slug}`}
+                    href={postUrl(post)}
+                    {...("href" in post && {
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                    })}
                     className="group flex items-baseline gap-4 py-2.5"
                   >
                     <span className="w-[6ch] shrink-0 font-mono text-[15px] text-muted">
