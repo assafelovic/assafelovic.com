@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionHeading } from "@/components/section-heading";
-import { posts, postUrl, investments, site } from "@/lib/data";
+import { intro, posts, postUrl, investments, site } from "@/lib/data";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "text/markdown": "/index.md" } },
 };
 
 export default function Home() {
@@ -15,23 +15,9 @@ export default function Home() {
         I like building things that think.
       </h1>
       <div className="space-y-4 text-[19px] leading-relaxed text-foreground/85">
-        <p>
-          I built my first agent in 2015 at ServiceFriend, which Meta
-          acquired. Then I founded Tiv.ai, a WhatsApp assistant that grew to
-          over 5 million users. Later I built Wix&apos;s first AI agent and
-          led AI at monday.com.
-        </p>
-        <p>
-          In 2023 I created GPT Researcher, the first open source deep
-          research agent, then co-founded Tavily, the search engine for AI
-          agents, which Nebius acquired.
-        </p>
-        <p>
-          Most of my work comes down to one idea: making machines useful to
-          people. Now I&apos;m building Ora, which is the reverse: making the
-          world usable by machines. We came out of stealth in December 2026
-          with $75M from Sequoia, Index and Bessemer.
-        </p>
+        {intro.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
       </div>
       <Link
         href="/about"

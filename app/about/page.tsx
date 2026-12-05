@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
 import { SectionHeading } from "@/components/section-heading";
 import { SocialIcons } from "@/components/social-icons";
-import { timeline, investments, site } from "@/lib/data";
+import {
+  aboutIntro,
+  thinkingAbout,
+  timeline,
+  investments,
+  site,
+} from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About",
   description:
     "Building AI agents since 2015: ServiceFriend, Tiv.ai, Wix, monday.com, GPT Researcher, Tavily, and now Ora.",
-  alternates: { canonical: "/about" },
+  alternates: { canonical: "/about", types: { "text/markdown": "/about.md" } },
 };
 
 export default function About() {
@@ -18,42 +24,23 @@ export default function About() {
         About
       </h1>
       <div className="space-y-4 text-[19px] leading-relaxed text-foreground/85">
-        <p>
-          I&apos;m Assaf. I&apos;ve been building AI agents since 2015,
-          since before anyone called them agents. Back then we called them
-          bots, and people asked why.
-        </p>
-        <p>
-          When I&apos;m not building, I&apos;m usually helping others build. I
-          angel invest in early stage AI startups as a scout for Sequoia.
-        </p>
+        {aboutIntro.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
       </div>
       <SocialIcons />
 
       <SectionHeading>thinking about</SectionHeading>
       <p className="mb-4 text-[18px] leading-relaxed text-foreground/85">
-        The last mile of autonomy. Models stopped being the bottleneck, the
-        world is: AGI will only be as capable as what the web and the physical
-        world let agents do without a human stepping in. Questions I keep
-        coming back to:
+        {thinkingAbout.lead}
       </p>
       <ul className="space-y-3 text-[18px] leading-relaxed text-foreground/85">
-        <li className="flex gap-4">
-          <span className="shrink-0 font-mono text-[15px] text-muted">?</span>
-          How much of the world has to be rebuilt before agents can act on our
-          behalf, on their own?
-        </li>
-        <li className="flex gap-4">
-          <span className="shrink-0 font-mono text-[15px] text-muted">?</span>
-          What does human–agent interaction look like when it empowers people
-          and gives agents real autonomy, instead of trading one for the
-          other?
-        </li>
-        <li className="flex gap-4">
-          <span className="shrink-0 font-mono text-[15px] text-muted">?</span>
-          How much do we delegate, what do we keep, and where does that
-          equilibrium settle?
-        </li>
+        {thinkingAbout.questions.map((question) => (
+          <li key={question} className="flex gap-4">
+            <span className="shrink-0 font-mono text-[15px] text-muted">?</span>
+            {question}
+          </li>
+        ))}
       </ul>
 
       <SectionHeading>the story so far</SectionHeading>

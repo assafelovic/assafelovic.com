@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { site } from "@/lib/data";
 import { getPost, getPostSlugs } from "@/lib/posts";
 
 export function generateStaticParams() {
@@ -20,7 +21,10 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.description,
-    alternates: { canonical: `/writing/${slug}` },
+    alternates: {
+      canonical: `/writing/${slug}`,
+      types: { "text/markdown": `/writing/${slug}.md` },
+    },
     openGraph: {
       title: post.title,
       description: post.description,
@@ -45,8 +49,22 @@ export default async function PostPage({
     day: "numeric",
   });
 
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description || undefined,
+    datePublished: post.date,
+    url: `${site.url}/writing/${slug}`,
+    author: { "@type": "Person", name: site.name, url: site.url },
+  };
+
   return (
     <article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <p className="mb-5 font-mono text-[15px] text-muted">
         <Link href="/writing" className="transition-colors hover:text-foreground">
           $ cd ../writing

@@ -5,7 +5,7 @@ import type { MediaItem } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Media",
   description: "Talks, podcasts, and press from around the web.",
-  alternates: { canonical: "/media" },
+  alternates: { canonical: "/media", types: { "text/markdown": "/media.md" } },
 };
 
 function thumbnailFor(item: MediaItem): string | null {

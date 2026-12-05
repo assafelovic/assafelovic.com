@@ -14,7 +14,13 @@ export function Footer() {
           {s.label}
         </a>
       ))}
-      <span className="ml-auto font-mono text-[14px] text-muted">
+      <a
+        href="/llms.txt"
+        className="ml-auto font-mono text-[14px] text-muted transition-colors hover:text-foreground"
+      >
+        llms.txt
+      </a>
+      <span className="font-mono text-[14px] text-muted">
         © {new Date().getFullYear()}
       </span>
     </footer>

@@ -1,6 +1,6 @@
 export const site = {
   name: "Assaf Elovic",
-  url: "https://www.assafelovic.com",
+  url: "https://assafe.com",
   title: "Assaf Elovic",
   description:
     "Building AI agents since 2015. Creator of GPT Researcher, co-founder of Tavily (acquired by Nebius), now building Ora. Angel investor and Sequoia scout.",
@@ -15,6 +15,26 @@ export const socials = [
 ] as const;
 
 export type Social = (typeof socials)[number];
+
+export const intro = [
+  "I built my first agent in 2015 at ServiceFriend, which Meta acquired. Then I founded Tiv.ai, a WhatsApp assistant that grew to over 5 million users. Later I built Wix's first AI agent and led AI at monday.com.",
+  "In 2023 I created GPT Researcher, the first open source deep research agent, then co-founded Tavily, the search engine for AI agents, which Nebius acquired.",
+  "Most of my work comes down to one idea: making machines useful to people. Now I'm building Ora, which is the reverse: making the world usable by machines. We came out of stealth in December 2026 with $75M from Sequoia, Index and Bessemer.",
+];
+
+export const aboutIntro = [
+  "I'm Assaf. I've been building AI agents since 2015, since before anyone called them agents. Back then we called them bots, and people asked why.",
+  "When I'm not building, I'm usually helping others build. I angel invest in early stage AI startups as a scout for Sequoia.",
+];
+
+export const thinkingAbout = {
+  lead: "The last mile of autonomy. Models stopped being the bottleneck, the world is: AGI will only be as capable as what the web and the physical world let agents do without a human stepping in. Questions I keep coming back to:",
+  questions: [
+    "How much of the world has to be rebuilt before agents can act on our behalf, on their own?",
+    "What does human–agent interaction look like when it empowers people and gives agents real autonomy, instead of trading one for the other?",
+    "How much do we delegate, what do we keep, and where does that equilibrium settle?",
+  ],
+};
 
 export type Post = {
   title: string;

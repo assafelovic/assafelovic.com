@@ -5,7 +5,10 @@ export const metadata: Metadata = {
   title: "Writing",
   description:
     "Essays on building AI agents and AI products people actually use.",
-  alternates: { canonical: "/writing" },
+  alternates: {
+    canonical: "/writing",
+    types: { "text/markdown": "/writing.md" },
+  },
 };
 
 export default function Writing() {

@@ -70,7 +70,7 @@ export default function OpengraphImage() {
             display: "flex",
           }}
         >
-          assafelovic.com
+          assafe.com
         </div>
       </div>
     ),

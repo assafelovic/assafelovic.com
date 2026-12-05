@@ -4,7 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "next-themes";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
-import { site } from "@/lib/data";
+import { site, socials } from "@/lib/data";
 import "./globals.css";
 
 const inter = Inter({
@@ -24,13 +24,14 @@ const personJsonLd = {
   url: site.url,
   description: site.description,
   jobTitle: "Founder",
-  worksFor: { "@type": "Organization", name: "Ora" },
-  sameAs: [
-    "https://github.com/assafelovic",
-    "https://x.com/assaf_elovic",
-    "https://www.linkedin.com/in/assafelovic/",
-    "https://medium.com/@assafelovic",
+  worksFor: { "@type": "Organization", name: "Ora", url: "https://ora.ai" },
+  knowsAbout: [
+    "AI agents",
+    "Agent experience",
+    "Deep research agents",
+    "Search for AI agents",
   ],
+  sameAs: socials.map((s) => s.href),
 };
 
 export const metadata: Metadata = {
