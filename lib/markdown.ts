@@ -1,6 +1,8 @@
 import {
-  aboutIntro,
+  aboutStory,
+  headline,
   intro,
+  investingIntro,
   investments,
   podcasts,
   postUrl,
@@ -10,7 +12,6 @@ import {
   site,
   socials,
   thinkingAbout,
-  timeline,
   videos,
 } from "@/lib/data";
 import type { MediaItem, Post } from "@/lib/data";
@@ -39,8 +40,8 @@ function investmentsLine(): string {
 
 const pagesSection = `## Pages
 
-- [Home](${site.url}/index.md): intro, investing, and selected writing
-- [About](${site.url}/about.md): the full story, timeline, investing, and contact
+- [Home](${site.url}/index.md): intro, selected writing, and investing
+- [About](${site.url}/about.md): how I got here, what I’m thinking about, and how to get in touch
 - [Writing](${site.url}/writing.md): every essay, newest first
 - [Media](${site.url}/media.md): talks, podcasts, and press`;
 
@@ -52,17 +53,19 @@ ${socials.map((s) => `- ${s.label}: ${s.href}`).join("\n")}`;
 function home(): string {
   return `# ${site.name}
 
-> ${site.description}
+> ${headline}
 
-${intro.join("\n\n")}
+${intro}
 
-## Investing
-
-Scout for Sequoia, angel investing in early stage AI startups. Some investments: ${investmentsLine()}. Founders can reach out at ${site.email}.
+[More about me](${site.url}/about.md)
 
 ## Selected writing
 
 ${posts.filter((p) => p.featured).map(postLink).join("\n")}
+
+## Investing
+
+${investingIntro} If you’re building something, [reach out](mailto:${site.email}).
 
 ${pagesSection}
 
@@ -71,16 +74,11 @@ ${contactSection}
 }
 
 function about(): string {
-  const story = timeline
-    .map((entry) => {
-      const links = entry.links?.map((l) => `[${l.label}](${l.href})`).join(", ");
-      return `### ${entry.title} (${entry.period})\n\n${entry.body}${links ? `\n\nLinks: ${links}` : ""}`;
-    })
-    .join("\n\n");
-
   return `# About ${site.name}
 
-${aboutIntro.join("\n\n")}
+## How I got here
+
+${aboutStory}
 
 ## Thinking about
 
@@ -88,15 +86,9 @@ ${thinkingAbout.lead}
 
 ${thinkingAbout.questions.map((q) => `- ${q}`).join("\n")}
 
-## The story so far
-
-${story}
-
-## Investing
-
-Scout for Sequoia, investing in early stage AI startups. Some investments: ${investmentsLine()}.
-
 ${contactSection}
+
+I’m also a scout for Sequoia and invest in early-stage AI startups. If you’re building agents, I’d love to hear from you.
 `;
 }
 
@@ -175,12 +167,6 @@ Full index: ${site.url}/llms.txt
 }
 
 export function llmsTxt(): string {
-  const background = timeline
-    .map((entry) => {
-      const period = entry.period === "then" ? "" : ` (${entry.period})`;
-      return `- ${entry.title}${period}: ${entry.body}`;
-    })
-    .join("\n");
   const links = projects.map((p) => `- [${p.name}](${p.href}): ${p.description}`).join("\n");
 
   return `# ${site.name}
@@ -200,7 +186,7 @@ ${pagesSection}
 
 ## Background
 
-${background}
+${aboutStory}
 
 ## Projects
 

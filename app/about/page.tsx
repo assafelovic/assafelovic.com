@@ -1,34 +1,35 @@
 import type { Metadata } from "next";
+import ReactMarkdown from "react-markdown";
+import { Portrait } from "@/components/portrait";
 import { SectionHeading } from "@/components/section-heading";
 import { SocialIcons } from "@/components/social-icons";
-import {
-  aboutIntro,
-  thinkingAbout,
-  timeline,
-  investments,
-  site,
-} from "@/lib/data";
+import { aboutStory, site, thinkingAbout } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Building AI agents since 2015: ServiceFriend, Tiv.ai, Wix, monday.com, GPT Researcher, Tavily, and now Ora.",
+    "How trying to get AutoGPT to do research led me to build GPT Researcher, co-found Tavily, and eventually start Ora.",
   alternates: { canonical: "/about", types: { "text/markdown": "/about.md" } },
 };
 
 export default function About() {
   return (
     <>
-      <p className="mb-5 font-mono text-[15px] text-muted">$ cat about.md</p>
-      <h1 className="mb-6 text-[30px] font-semibold leading-snug tracking-tight">
-        About
-      </h1>
-      <div className="space-y-4 text-[19px] leading-relaxed text-foreground/85">
-        {aboutIntro.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
+      <Portrait size={112} />
+      <h1>How I got here</h1>
+      <div className="space-y-5 text-pretty text-[19px] leading-relaxed text-foreground/90">
+        <ReactMarkdown
+          components={{
+            a: ({ href, children }) => (
+              <a className="inline-link" href={href}>
+                {children}
+              </a>
+            ),
+          }}
+        >
+          {aboutStory}
+        </ReactMarkdown>
       </div>
-      <SocialIcons />
 
       <SectionHeading>thinking about</SectionHeading>
       <p className="mb-4 text-[18px] leading-relaxed text-foreground/85">
@@ -43,63 +44,11 @@ export default function About() {
         ))}
       </ul>
 
-      <SectionHeading>the story so far</SectionHeading>
-      <ol className="space-y-6">
-        {timeline.map((entry) => (
-          <li key={entry.title} className="flex gap-5">
-            <span className="w-[5ch] shrink-0 pt-0.5 font-mono text-[15px] text-muted">
-              {entry.period}
-            </span>
-            <div>
-              <h3 className="text-[18px] font-semibold">{entry.title}</h3>
-              <p className="mt-1 text-[18px] leading-relaxed text-foreground/80">
-                {entry.body}
-              </p>
-              {entry.links && (
-                <p className="mt-1.5 flex gap-4">
-                  {entry.links.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-mono text-[14px] text-muted underline decoration-muted/40 underline-offset-3 transition-colors hover:text-foreground"
-                    >
-                      {link.label} ↗
-                    </a>
-                  ))}
-                </p>
-              )}
-            </div>
-          </li>
-        ))}
-      </ol>
-
-      <SectionHeading>investing</SectionHeading>
-      <p className="text-[18px] leading-relaxed text-foreground/85">
-        I&apos;m also a scout for Sequoia, investing in early stage AI
-        startups. Some investments:{" "}
-        {investments.map((inv, i) => (
-          <span key={inv.name}>
-            {inv.name}
-            {inv.note && (
-              <span className="font-mono text-[14px] text-muted">
-                {" "}
-                ({inv.note})
-              </span>
-            )}
-            {i < investments.length - 1 ? ", " : "."}
-          </span>
-        ))}
-      </p>
-
-      <SectionHeading>contact</SectionHeading>
-      <p className="text-[18px] leading-relaxed text-foreground/85">
-        The fastest way to reach me is{" "}
-        <a
-          href={`mailto:${site.email}`}
-          className="font-medium underline decoration-muted/60 underline-offset-3 transition-colors hover:decoration-foreground"
-        >
+      <SectionHeading>Get in touch</SectionHeading>
+      <p className="text-pretty text-[18px] leading-relaxed text-foreground/85">
+        I’m also a scout for Sequoia and invest in early-stage AI startups.
+        If you’re building agents, I’d love to hear from you. Send me an{" "}
+        <a href={`mailto:${site.email}`} className="inline-link">
           email
         </a>{" "}
         or a DM on{" "}
@@ -107,12 +56,13 @@ export default function About() {
           href="https://x.com/assaf_elovic"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-medium underline decoration-muted/60 underline-offset-3 transition-colors hover:decoration-foreground"
+          className="inline-link"
         >
           X
         </a>
-        . If you&apos;re building agents, I probably want to hear about it.
+        .
       </p>
+      <SocialIcons />
     </>
   );
 }

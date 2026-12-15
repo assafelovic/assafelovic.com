@@ -5,7 +5,7 @@
 :root {
   --background: #faf7f0;
   --foreground: #1c1a17;
-  --muted: #857e70;
+  --muted: #736c60;
   --line: #e7e0d2;
 }
 
@@ -42,22 +42,13 @@ body {
   color: var(--background);
 }
 
-.cursor-blink::after {
-  content: "▌";
-  color: var(--foreground);
-  margin-left: 2px;
-  animation: blink 1.2s steps(1) infinite;
+.inline-link {
+  @apply font-medium text-foreground underline decoration-muted/60 underline-offset-3 transition-colors hover:decoration-foreground;
 }
 
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cursor-blink::after {
-    animation: none;
+@layer base {
+  h1 {
+    @apply mb-5 text-balance text-[32px] font-semibold leading-tight tracking-tight sm:text-[38px];
   }
 }
 

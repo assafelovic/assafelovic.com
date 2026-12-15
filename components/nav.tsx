@@ -14,37 +14,34 @@ export function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="mb-16 sm:mb-20">
-      <div className="flex items-baseline justify-between">
+    <nav className="mb-10 sm:mb-16">
+      <div className="flex items-center justify-between">
         <Link
           href="/"
-          className="cursor-blink text-[18px] font-semibold tracking-tight"
+          onClick={() => setOpen(false)}
+          className="text-xl font-semibold tracking-tight"
         >
           Assaf Elovic
         </Link>
 
-        <div className="hidden items-baseline gap-5 sm:flex">
+        <div className="flex items-center gap-3 font-mono text-base text-muted sm:gap-6">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="font-mono text-[15px] text-muted transition-colors hover:text-foreground"
+              className="hidden transition-colors hover:text-foreground sm:block"
             >
               {l.label}
             </Link>
           ))}
           <ThemeToggle />
-        </div>
-
-        <div className="flex items-baseline gap-5 sm:hidden">
-          <ThemeToggle />
           <button
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="cursor-pointer font-mono text-[15px] text-muted transition-colors hover:text-foreground"
+            className="h-11 w-[5ch] cursor-pointer text-right transition-colors hover:text-foreground sm:hidden"
           >
-            [{open ? "x" : "menu"}]
+            {open ? "close" : "menu"}
           </button>
         </div>
       </div>
@@ -56,7 +53,7 @@ export function Nav() {
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="py-2.5 font-mono text-[15px] text-muted transition-colors hover:text-foreground"
+              className="py-2.5 font-mono text-base text-muted transition-colors hover:text-foreground"
             >
               {l.label}
             </Link>

@@ -60,14 +60,14 @@ export default async function PostPage({
   };
 
   return (
-    <article>
+    <article className="mx-auto max-w-[672px]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
       <p className="mb-5 font-mono text-[15px] text-muted">
         <Link href="/writing" className="transition-colors hover:text-foreground">
-          $ cd ../writing
+          ← all writing
         </Link>
       </p>
       <h1 className="mb-3 text-[28px] font-semibold leading-snug tracking-tight sm:text-[30px]">

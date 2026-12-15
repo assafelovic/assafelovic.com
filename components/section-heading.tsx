@@ -1,7 +1,13 @@
-export function SectionHeading({ children }: { children: React.ReactNode }) {
+export function SectionHeading({
+  children,
+  className = "mb-4 mt-14 sm:mt-16",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
-    <h2 className="mb-4 mt-14 font-mono text-[14px] font-medium uppercase tracking-[0.14em] text-muted sm:mt-16">
-      ## {children}
+    <h2 className={`font-mono text-[15px] font-medium uppercase tracking-[0.12em] text-muted ${className}`}>
+      {children}
     </h2>
   );
 }

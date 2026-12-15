@@ -22,6 +22,7 @@ const personJsonLd = {
   "@type": "Person",
   name: "Assaf Elovic",
   url: site.url,
+  image: `${site.url}${site.portrait}`,
   description: site.description,
   jobTitle: "Founder",
   worksFor: { "@type": "Organization", name: "Ora", url: "https://ora.ai" },
@@ -69,7 +70,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <ThemeProvider attribute="class" defaultTheme="light">
-          <main className="mx-auto max-w-[720px] px-5 pb-16 pt-12 sm:px-6 sm:pt-18">
+          <main className="mx-auto max-w-[788px] px-5 pb-16 pt-7 sm:px-6 sm:pt-14">
             <Nav />
             {children}
             <Footer />

@@ -1,6 +1,7 @@
 export const site = {
   name: "Assaf Elovic",
   url: "https://assafe.com",
+  portrait: "/images/assaf-elovic.jpg",
   title: "Assaf Elovic",
   description:
     "Building AI agents since 2015. Creator of GPT Researcher, co-founder of Tavily (acquired by Nebius), now building Ora. Angel investor and Sequoia scout.",
@@ -16,16 +17,39 @@ export const socials = [
 
 export type Social = (typeof socials)[number];
 
-export const intro = [
-  "I built my first agent in 2015 at ServiceFriend, which Meta acquired. Then I founded Tiv.ai, a WhatsApp assistant that grew to over 5 million users. Later I built Wix's first AI agent and led AI at monday.com.",
-  "In 2023 I created GPT Researcher, the first open source deep research agent, then co-founded Tavily, the search engine for AI agents, which Nebius acquired.",
-  "Most of my work comes down to one idea: making machines useful to people. Now I'm building Ora, which is the reverse: making the world usable by machines. We came out of stealth in December 2026 with $75M from Sequoia, Index and Bessemer.",
-];
+export const headline = "I like building things that think.";
 
-export const aboutIntro = [
-  "I'm Assaf. I've been building AI agents since 2015, since before anyone called them agents. Back then we called them bots, and people asked why.",
-  "When I'm not building, I'm usually helping others build. I angel invest in early stage AI startups as a scout for Sequoia.",
-];
+export const intro = `I’m Assaf. I’ve been building AI agents since 2015, back when we called them bots.
+
+I spent years making machines useful to people. Now I’m building [Ora](https://ora.ai) to do the reverse: make the world usable by machines.
+
+Before Ora, I created [GPT Researcher](https://github.com/assafelovic/gpt-researcher) and co-founded [Tavily](https://tavily.com), which Nebius acquired.`;
+
+export const aboutStory = `I started building AI agents in 2015. We called them bots back then, and convincing people they were useful was considerably harder than it is today.
+
+I started at ServiceFriend, which was later acquired by Meta, then founded Tiv.ai, a personal assistant on WhatsApp that grew to over five million users. A few years later, I was building agents at Wix.
+
+Then ChatGPT happened.
+
+In early 2023, I came across [AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) and immediately tried getting it to do research for me. It kept getting stuck in loops, losing track of its sources, and rarely finishing the job. So I spent some time trying to solve it myself.
+
+The result was [GPT Researcher](https://github.com/assafelovic/gpt-researcher), the first open-source deep research agent, nearly two years before deep research became a product category. It went viral, and suddenly thousands of developers around the world were building on top of something I’d put on GitHub.
+
+But the most interesting thing I learned from building GPT Researcher had little to do with research itself.
+
+For the first time, it hit me that agents didn’t have the products and services they needed to succeed. Take something as fundamental as searching the web. We’d spent decades perfecting Google for humans, but what would a search engine look like if its only users were machines?
+
+That question became [Tavily](https://tavily.com).
+
+GPT Researcher gave us a distribution channel from day one, and an early partnership with [LangChain](https://www.langchain.com) helped us earn the trust of the developer community. I took Tavily from zero to one, then handed the reins to my co-founder Rotem. I stayed involved while joining monday.com to lead AI and build agents at a very different scale.
+
+Tavily was eventually acquired by Nebius in 2026.
+
+By then, I couldn’t stop thinking about the same problem I’d stumbled upon three years earlier. Search was just one example. What about every other product, service, and business in the world?
+
+So I started [Ora](https://ora.ai).
+
+I spent the better part of a decade making machines useful to people. Now I’m working on the reverse: making the world usable by machines.`;
 
 export const thinkingAbout = {
   lead: "The last mile of autonomy. Models stopped being the bottleneck, the world is: AGI will only be as capable as what the web and the physical world let agents do without a human stepping in. Questions I keep coming back to:",
@@ -89,7 +113,6 @@ export const posts: Post[] = [
     slug: "why-open-source-models-may-not-win-the-ai-race",
     date: "2023-06-22",
     year: "2023",
-    featured: true,
   },
   {
     title: "Action-Driven LLMs: The Future of Chatbot Development",
@@ -115,7 +138,6 @@ export const posts: Post[] = [
     slug: "how-my-startup-grew-by-over-1m-users-in-one-month",
     date: "2018-06-09",
     year: "2018",
-    featured: true,
   },
   {
     title: "Bots Are Here to Stay. Here Are 4 Reasons Why",
@@ -169,73 +191,6 @@ export const projects: Project[] = [
     href: "https://patents.google.com/patent/US10303758B2",
     description: "Bots and humans answering customers together. US patent granted.",
     meta: "acq. by Meta",
-  },
-];
-
-export type TimelineEntry = {
-  period: string;
-  title: string;
-  body: string;
-  links?: { label: string; href: string }[];
-};
-
-export const timeline: TimelineEntry[] = [
-  {
-    period: "2015",
-    title: "ServiceFriend",
-    body: "Where I started building conversational agents, with a US patent for bots and humans answering customers together. Meta acquired the company.",
-    links: [
-      {
-        label: "US10303758B2",
-        href: "https://patents.google.com/patent/US10303758B2",
-      },
-    ],
-  },
-  {
-    period: "then",
-    title: "Tiv.ai",
-    body: "My first startup: a personal assistant on WhatsApp that grew to over 5 million users.",
-  },
-  {
-    period: "then",
-    title: "Wix",
-    body: "Built Wix's first AI agent and grew the team from zero to 60 engineers. When LLMs arrived, we rebuilt everything around them.",
-  },
-  {
-    period: "then",
-    title: "monday.com",
-    body: "Led the company-wide AI strategy, including key products like the digital workforce and agent platform.",
-  },
-  {
-    period: "2023",
-    title: "GPT Researcher",
-    body: "An open source agent that researches any topic and writes a cited report, built before deep research was a category. 29k stars on GitHub.",
-    links: [
-      { label: "github", href: "https://github.com/assafelovic/gpt-researcher" },
-      {
-        label: "scholar",
-        href: "https://scholar.google.com/scholar?q=%22GPT+Researcher%22",
-      },
-    ],
-  },
-  {
-    period: "2024",
-    title: "Tavily",
-    body: "A search engine built for AI agents rather than people, used by over a million developers. Nebius acquired it in 2026.",
-    links: [{ label: "tavily.com", href: "https://tavily.com" }],
-  },
-  {
-    period: "now",
-    title: "Ora",
-    body: "Making the world ready for AI agents: running real agents on real sites, turning what we learn into open standards like AgentReady, and building the infrastructure businesses need to serve them. We came out of stealth in December 2026 with $75M from Sequoia, Index and Bessemer.",
-    links: [
-      { label: "ora.ai", href: "https://ora.ai" },
-      { label: "agentready.org", href: "https://agentready.org" },
-      {
-        label: "techcrunch",
-        href: "https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/",
-      },
-    ],
   },
 ];
 
@@ -421,3 +376,5 @@ export const investments = [
   { name: "PiLabs", note: "acq. by Microsoft" },
   { name: "Runhouse", note: "acq. by Anthropic" },
 ];
+
+export const investingIntro = `I’m a scout for Sequoia and invest in early-stage AI startups, including ${new Intl.ListFormat("en").format(investments.map(({ name }) => name))}.`;

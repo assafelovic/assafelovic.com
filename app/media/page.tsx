@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SectionHeading } from "@/components/section-heading";
 import { videos, podcasts, press } from "@/lib/data";
 import type { MediaItem } from "@/lib/data";
 
@@ -84,9 +85,7 @@ export default function Media() {
 
   return (
     <>
-      <h1 className="mb-6 text-[30px] font-semibold leading-snug tracking-tight">
-        Around the web
-      </h1>
+      <h1>Around the web</h1>
       <p className="mb-8 text-[19px] leading-relaxed text-foreground/85">
         Talks, podcasts, and press about things I&apos;ve built, from around
         the web.
@@ -98,19 +97,13 @@ export default function Media() {
         <p className="mt-1 text-muted">{total} results (0.38s)</p>
       </div>
 
-      <h2 className="mb-2 font-mono text-[14px] font-medium uppercase tracking-[0.14em] text-muted">
-        ## videos
-      </h2>
+      <SectionHeading className="mb-2">Videos</SectionHeading>
       <VideoList items={videos} />
 
-      <h2 className="mb-2 mt-10 font-mono text-[14px] font-medium uppercase tracking-[0.14em] text-muted">
-        ## podcasts
-      </h2>
+      <SectionHeading className="mb-2 mt-10">Podcasts</SectionHeading>
       <ResultList items={podcasts} />
 
-      <h2 className="mb-2 mt-10 font-mono text-[14px] font-medium uppercase tracking-[0.14em] text-muted">
-        ## press
-      </h2>
+      <SectionHeading className="mb-2 mt-10">Press</SectionHeading>
       <ResultList items={press} />
     </>
   );
