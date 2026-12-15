@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import ReactMarkdown from "react-markdown";
-import { Portrait } from "@/components/portrait";
 import { SectionHeading } from "@/components/section-heading";
 import { SocialIcons } from "@/components/social-icons";
 import { aboutStory, site, thinkingAbout } from "@/lib/data";
@@ -15,7 +14,6 @@ export const metadata: Metadata = {
 export default function About() {
   return (
     <>
-      <Portrait size={112} />
       <h1>How I got here</h1>
       <div className="space-y-5 text-pretty text-[19px] leading-relaxed text-foreground/90">
         <ReactMarkdown
