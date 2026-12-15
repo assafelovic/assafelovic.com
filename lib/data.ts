@@ -25,29 +25,25 @@ I spent years making machines useful to people. Now I’m building [Ora](https:/
 
 Before Ora, I created [GPT Researcher](https://github.com/assafelovic/gpt-researcher) and co-founded [Tavily](https://tavily.com), which Nebius acquired.`;
 
-export const aboutStory = `I started building AI agents in 2015. We called them bots back then, and convincing people they were useful was considerably harder than it is today.
+export const aboutStory = `I started building AI agents in 2015. We called them bots back then, and convincing people they were useful was a lot harder than it is today.
 
-I started at ServiceFriend, which was later acquired by Meta, then founded Tiv.ai, a personal assistant on WhatsApp that grew to over five million users. A few years later, I was building agents at Wix.
+My first was at ServiceFriend, which Meta later acquired. Next came Tiv.ai, my first startup, a personal assistant on WhatsApp that grew to over five million users. A few years later, I was building agents at Wix.
 
 Then ChatGPT happened.
 
-In early 2023, I came across [AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) and immediately tried getting it to do research for me. It kept getting stuck in loops, losing track of its sources, and rarely finishing the job. So I spent some time trying to solve it myself.
+In early 2023, I tried getting [AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) to do research for me. It kept getting stuck in loops, lost track of its sources, and rarely finished the job.
 
-The result was [GPT Researcher](https://github.com/assafelovic/gpt-researcher), the first open-source deep research agent, nearly two years before deep research became a product category. It went viral, and suddenly thousands of developers around the world were building on top of something I’d put on GitHub.
+So I built [GPT Researcher](https://github.com/assafelovic/gpt-researcher), the first open-source deep research agent, nearly two years before deep research became a product category. It went viral, and suddenly thousands of developers were building on top of something I’d put on GitHub.
 
-But the most interesting thing I learned from building GPT Researcher had little to do with research itself.
+Building GPT Researcher made me realize how few everyday tools were designed for agents. Take Google, for example. We skim results, open a few tabs, and pick out what we need. For an agent, every one of those steps had to be built from scratch.
 
-For the first time, it hit me that agents didn’t have the products and services they needed to succeed. Take something as fundamental as searching the web. We’d spent decades perfecting Google for humans, but what would a search engine look like if its only users were machines?
+We wanted a search engine that could do all of that for an agent. That’s how [Tavily](https://tavily.com) was born.
 
-That question became [Tavily](https://tavily.com).
+GPT Researcher gave us a direct way to reach developers, and an early partnership with [LangChain](https://www.langchain.com) helped us earn their trust.
 
-GPT Researcher gave us a distribution channel from day one, and an early partnership with [LangChain](https://www.langchain.com) helped us earn the trust of the developer community. I took Tavily from zero to one, then handed the reins to my co-founder Rotem. I stayed involved while joining monday.com to lead AI and build agents at a very different scale.
+I took Tavily from zero to one, then Rotem took the lead. I stayed involved with Tavily and joined monday.com to lead AI and build agents there.
 
-Tavily was eventually acquired by Nebius in 2026.
-
-By then, I couldn’t stop thinking about the same problem I’d stumbled upon three years earlier. Search was just one example. What about every other product, service, and business in the world?
-
-So I started [Ora](https://ora.ai).
+After Nebius acquired Tavily in 2026, I started [Ora](https://ora.ai) with a simple goal: to do for the rest of the web what we’d done for search.
 
 I spent the better part of a decade making machines useful to people. Now I’m working on the reverse: making the world usable by machines.`;
 
