@@ -20,6 +20,7 @@ const jetbrains = JetBrains_Mono({
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${site.url}/#person`,
   name: "Assaf Elovic",
   url: site.url,
   image: `${site.url}${site.portrait}`,
@@ -33,6 +34,14 @@ const personJsonLd = {
     "Search for AI agents",
   ],
   sameAs: socials.map((s) => s.href),
+  "@reverse": {
+    creator: {
+      "@type": "SoftwareApplication",
+      "@id": "https://gptr.dev/#software",
+      name: "GPT Researcher",
+      url: "https://gptr.dev",
+    },
+  },
 };
 
 export const metadata: Metadata = {
@@ -67,7 +76,9 @@ export default function RootLayout({
       <body className={`${inter.variable} ${jetbrains.variable}`}>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+          }}
         />
         <ThemeProvider attribute="class" defaultTheme="light">
           <main className="mx-auto max-w-[788px] px-5 pb-16 pt-7 sm:px-6 sm:pt-14">

@@ -33,7 +33,7 @@ Then ChatGPT happened.
 
 In early 2023, I tried getting [AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) to do research for me. It kept getting stuck in loops, lost track of its sources, and rarely finished the job.
 
-So I built [GPT Researcher](https://github.com/assafelovic/gpt-researcher), the first open-source deep research agent, nearly two years before deep research became a product category. It went viral, and suddenly thousands of developers were building on top of something I’d put on GitHub.
+So I built [GPT Researcher](https://gptr.dev). In July 2023, I released the [first open-source alpha](https://github.com/assafelovic/gpt-researcher/releases/tag/v1.0.0) and [wrote about how it worked](${site.url}/writing/how-i-built-an-autonomous-ai-agent-for-online-research). I still lead development, and [hundreds of contributors](https://github.com/assafelovic/gpt-researcher/graphs/contributors) have helped shape the project.
 
 Building GPT Researcher made me realize how few everyday tools were designed for agents. Take Google, for example. We skim results, open a few tabs, and pick out what we need. For an agent, every one of those steps had to be built from scratch.
 
@@ -165,7 +165,7 @@ export const projects: Project[] = [
     name: "GPT Researcher",
     href: "https://github.com/assafelovic/gpt-researcher",
     description:
-      "The first open source deep research agent. Cited in academic papers.",
+      "An open-source agent that researches the web and local documents and writes reports with citations.",
     meta: "★ 29k+",
     active: true,
   },
