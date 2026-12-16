@@ -4,10 +4,19 @@ import { SectionHeading } from "@/components/section-heading";
 import { SocialIcons } from "@/components/social-icons";
 import { aboutStory, site, thinkingAbout } from "@/lib/data";
 
+const description =
+  "How trying to get AutoGPT to do research led me to build GPT Researcher, co-found Tavily, and eventually start Ora.";
+
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "How trying to get AutoGPT to do research led me to build GPT Researcher, co-found Tavily, and eventually start Ora.",
+  description,
+  openGraph: {
+    title: `About · ${site.name}`,
+    description,
+    url: "/about",
+    siteName: site.name,
+    type: "website",
+  },
   alternates: { canonical: "/about", types: { "text/markdown": "/about.md" } },
 };
 
