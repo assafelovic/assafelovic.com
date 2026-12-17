@@ -27,21 +27,19 @@ Before Ora, I created [GPT Researcher](https://github.com/assafelovic/gpt-resear
 
 export const aboutStory = `I started building AI agents in 2015. We called them bots back then, and convincing people they were useful was a lot harder than it is today.
 
-My first was at ServiceFriend, which Meta later acquired. Next came Tiv.ai, my first startup, a personal assistant on WhatsApp that grew to over five million users. A few years later, I was building agents at Wix.
+My first was at ServiceFriend, which Meta later acquired. It’s also where I got [my first patent](https://patents.google.com/patent/US10303758B2/en), for a way to incorporate human feedback into conversations with bots in real time. Next came Tiv.ai, my first startup, a personal assistant on WhatsApp that grew to over five million users. Over the years, I’ve also had the chance to build agents at scale at Wix and monday.com.
 
-Then ChatGPT happened.
+In early 2023, I tried getting AutoGPT to do research for me. It kept getting stuck in loops, lost track of its sources, and rarely finished the job.
 
-In early 2023, I tried getting [AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) to do research for me. It kept getting stuck in loops, lost track of its sources, and rarely finished the job.
+So I built [GPT Researcher](https://gptr.dev). In July 2023, I released the [first open-source alpha](https://github.com/assafelovic/gpt-researcher/releases/tag/v1.0.0) and [wrote about how it worked](${site.url}/writing/how-i-built-an-autonomous-ai-agent-for-online-research).
 
-So I built [GPT Researcher](https://gptr.dev). In July 2023, I released the [first open-source alpha](https://github.com/assafelovic/gpt-researcher/releases/tag/v1.0.0) and [wrote about how it worked](${site.url}/writing/how-i-built-an-autonomous-ai-agent-for-online-research). I still lead development, and [hundreds of contributors](https://github.com/assafelovic/gpt-researcher/graphs/contributors) have helped shape the project.
+I still lead development, and [hundreds of contributors](https://github.com/assafelovic/gpt-researcher/graphs/contributors) have helped shape the project. We’re now at over 30,000 GitHub stars and counting.
 
 Building GPT Researcher made me realize how few everyday tools were designed for agents. Take Google, for example. We skim results, open a few tabs, and pick out what we need. For an agent, every one of those steps had to be built from scratch.
 
 We wanted a search engine that could do all of that for an agent. So Rotem Weiss, Yuval Rozio and I built [Tavily](https://tavily.com).
 
-GPT Researcher gave us a direct way to reach developers, and an early partnership with [LangChain](https://www.langchain.com) helped us earn their trust.
-
-I later joined monday.com to lead AI and build agents at scale, while staying involved with Tavily.
+GPT Researcher gave us a direct way to reach developers, and an early partnership with LangChain helped us earn their trust.
 
 After Nebius acquired Tavily in 2026, I started [Ora](https://ora.ai) with a simple goal: to do for the rest of the web what we’d done for search.
 
@@ -166,7 +164,7 @@ export const projects: Project[] = [
     href: "https://github.com/assafelovic/gpt-researcher",
     description:
       "An open-source agent that researches the web and local documents and writes reports with citations.",
-    meta: "★ 29k+",
+    meta: "★ 30k+",
     active: true,
   },
   {
