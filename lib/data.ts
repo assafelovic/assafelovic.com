@@ -37,11 +37,11 @@ So I built [GPT Researcher](https://gptr.dev). In July 2023, I released the [fir
 
 Building GPT Researcher made me realize how few everyday tools were designed for agents. Take Google, for example. We skim results, open a few tabs, and pick out what we need. For an agent, every one of those steps had to be built from scratch.
 
-We wanted a search engine that could do all of that for an agent. That’s how [Tavily](https://tavily.com) was born.
+We wanted a search engine that could do all of that for an agent. So Rotem Weiss, Yuval Rozio and I built [Tavily](https://tavily.com).
 
 GPT Researcher gave us a direct way to reach developers, and an early partnership with [LangChain](https://www.langchain.com) helped us earn their trust.
 
-I took Tavily from zero to one, then Rotem took the lead. I stayed involved with Tavily and joined monday.com to lead AI and build agents there.
+I later joined monday.com to lead AI and build agents at scale, while staying involved with Tavily.
 
 After Nebius acquired Tavily in 2026, I started [Ora](https://ora.ai) with a simple goal: to do for the rest of the web what we’d done for search.
 
